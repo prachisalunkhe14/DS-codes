@@ -22,6 +22,16 @@ int main(){
     return 0;
 }
 
+int quick_sort(int a[], int st, int end){
+    
+    if(st < end){
+        int loc = partitioning(a,st,end);
+        quick_sort(a,st,loc-1);  
+        quick_sort (a,loc+1,end);
+    }
+    return 0;
+}
+
 int partitioning(int a[], int st, int end){
 
     int i,j,temp,pivot;
@@ -31,10 +41,12 @@ int partitioning(int a[], int st, int end){
         j = end;
 
         while (i <= j){
-           while (i <= end && a[i] <= a[pivot])
-    i++;
-while (j >= st && a[j] > a[pivot])
-    j--;
+           while (i <= end && a[i] <= a[pivot]){
+                    i++;
+           }
+            while (j >= st && a[j] > a[pivot]){
+                  j--;
+            }
             if ( j > i ){
                 temp = a[i];
                 a[i] = a[j];
@@ -48,12 +60,4 @@ while (j >= st && a[j] > a[pivot])
     return j;
 }
 
-int quick_sort(int a[], int st, int end){
-    
-    if(st < end){
-        int loc = partitioning(a,st,end);
-        quick_sort(a,st,loc-1);  
-        quick_sort (a,loc+1,end);
-    }
-    return 0;
-}
+
