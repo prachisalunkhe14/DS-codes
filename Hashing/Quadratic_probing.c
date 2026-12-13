@@ -1,6 +1,6 @@
 #include<stdio.h>
 
-int a[10] = {0,0,0,0,0,0,} ,i,k[10],n,j;
+int a[10] = {0,0,0,0,0,0,0,0,0,0} ,i,k[10],n,j;
 
 void insert(int key);
 void collision(int key,int k);
@@ -13,8 +13,7 @@ void insert(int key){
          printf("\nValue is inserted. ");
     }
     else{
-        //insert(key);
-        
+        //insert(key); 
         collision(key,k);
     }
 }

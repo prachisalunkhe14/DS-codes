@@ -13,8 +13,8 @@ struct node{
 struct node* createNode(int val){ //<-- Changed int to struct node*
     struct node *newNode = (struct node*)malloc(sizeof(struct node));
     if (newNode == NULL) {
-        fprintf(stderr, "Memory allocation failed\n");
-        exit(EXIT_FAILURE);
+        printf("Memory allocation failed\n");
+        return -1;
     }
     newNode->data = val;
     newNode->next = NULL;
