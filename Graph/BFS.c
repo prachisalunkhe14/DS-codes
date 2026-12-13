@@ -3,23 +3,25 @@
 int a[10][10], vis[10], V;
 
 void bfs(int src) {
-    int Q[100], front = 0, rear = 0;
+    int Q[10], front = 0, rear = 0;
     int u, v;
 
     for (int i = 0; i < V; i++)
         vis[i] = 0;
-
-    Q[rear++] = src;
+    rear++;
+    Q[rear] = src;
     vis[src] = 1;
 
     while (front < rear) {
-        u = Q[front++];
+        front++;
+        u = Q[front];
         printf("%d ", u);
 
         for (v = 0; v < V; v++) {
             if (a[u][v] == 1 && vis[v] == 0) {
                 vis[v] = 1;
-                Q[rear++] = v;
+                rear++;
+                Q[rear] = v;
             }
         }
     }

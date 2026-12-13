@@ -166,8 +166,6 @@ int main(){
     // scanf("%d",&n1);
     // search(n1);
 
-
-
     int pos;
     // printf("Enter position to insert: ");
     // scanf("%d",&pos);
