@@ -3,7 +3,7 @@
 #define N 3
 
 int queue[N];
-int cap = N;
+// int cap = N;
 int f= -1, r = -1;
 int currSize = 0;
 
@@ -13,11 +13,11 @@ void enqueue(int data){ //time complexicity O(1)
         queue[r] = data;
         currSize++;
     }
-    else if(currSize == cap){
+    else if(currSize == N){
         printf("OverFlow !!\n");
     }
     else{
-        r = (r+1)% cap;
+        r = (r+1)% N;
         queue[r] = data;
         currSize++;
     }
@@ -32,7 +32,7 @@ void dequeue(){ //time complexicity O(1)
         f = r = -1;
         currSize --;
     }else{
-        f = (f+1)%cap;
+        f = (f+1)%N;
         currSize --;
     }
 }
@@ -53,12 +53,18 @@ void displayCQ(){
    }
    
     printf("Queue is: ");
+    // for(i; i!=r; i=(i+1)%N){
+    //     printf("%d",queue[i]);
+    // }
+
+    // OR
+
     while(1){
         printf("%d ", queue[i]);
         if(i == r){
             break;
         }
-        i = (i+1) % cap;
+        i = (i+1) % N;
     }
    printf("\n");
 }

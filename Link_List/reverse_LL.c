@@ -3,8 +3,8 @@
 
 struct node *head = NULL;
 struct node *prev;
-        struct node *curr;
-         struct node *NextNode;
+struct node *curr;
+struct node *NextNode;
 //struct node *tail = NULL;
 
 
@@ -51,8 +51,7 @@ void printLL(struct node *head){
 }
 
 void reversLL(struct node *head){
-       
-
+    
     prev = NULL;
     curr = NextNode = head;
 
@@ -79,6 +78,4 @@ int main(){
     }
      
     reversLL(head);
-
-    
 }

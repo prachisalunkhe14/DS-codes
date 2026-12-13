@@ -1,5 +1,17 @@
 #include <stdio.h>
 
+// Radix Sort
+void radixSort(int arr[], int n)
+{
+    int max = getMax(arr, n);
+
+    // Sort according to each digit
+    for (int place = 1; max / place > 0; place *= 10)
+    {
+        countingSort(arr, n, place);
+    }
+}
+
 // Find the largest number
 int getMax(int arr[], int n)
 {
@@ -48,17 +60,7 @@ void countingSort(int arr[], int n, int place)
     }
 }
 
-// Radix Sort
-void radixSort(int arr[], int n)
-{
-    int max = getMax(arr, n);
 
-    // Sort according to each digit
-    for (int place = 1; max / place > 0; place *= 10)
-    {
-        countingSort(arr, n, place);
-    }
-}
 
 // Display array
 void display(int arr[], int n)
@@ -81,8 +83,6 @@ int main()
     for(i=0;i<n;i++){
         scanf("%d",&arr[i]);
     }
-
-
 
     printf("Before sorting: ");
     display(arr, n);
