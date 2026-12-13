@@ -105,7 +105,7 @@ void insertAtPos(int val, int pos){ // Time complexity: O(n)
     }
 
     // case 3: if pos is greater than length of linked list, insert at end
-     for(int i =0;i<pos-1;i++){
+     for(int i =0;i<pos-2;i++){
         temp = temp -> next;
      }
      newNode -> next = temp -> next;
@@ -124,7 +124,7 @@ void deleteAtPos(int pos){ // Time complexity: O(n)
         return;
     }
     else{
-        for(int i =0; i<pos; i++){
+        for(int i =0; i<pos-1; i++){
             pre = temp;
             temp = temp -> next;
         }
@@ -168,23 +168,22 @@ int main(){
 
 
 
-    // int pos;
+    int pos;
     // printf("Enter position to insert: ");
     // scanf("%d",&pos);
-
     // insertAtPos(100,pos);
     // printf("After inserting at position %d: \n", pos);
     // printLL(head);
 
-    // printf("Enter position to delete: ");
-    // scanf("%d",&pos);
-    // deleteAtPos(pos);
-    // printf("After deleting at position %d: \n", pos);
-    // printLL(head);
-
-    insertATBeg(10);
-    printf("After inserting at beginning: \n");
+    printf("Enter position to delete: ");
+    scanf("%d",&pos);
+    deleteAtPos(pos);
+    printf("After deleting at position %d: \n", pos);
     printLL(head);
+
+    // insertATBeg(10);
+    // printf("After inserting at beginning: \n");
+    // printLL(head);
 
     // insertATEnd(20);
     // printf("After inserting at end: \n");
